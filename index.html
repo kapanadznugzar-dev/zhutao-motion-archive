@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07121a">
+  <meta name="description" content="朱韬的 AIGC 影像与视觉作品集。探索剧集、短片、广告、游戏影游、品牌与角色视觉。">
+  <title>朱韬 · 影像档案</title>
+  <link rel="icon" href="./assets/mark.svg?v=blue" type="image/svg+xml">
+  <link rel="preload" href="./assets/optical-gate.webp" as="image" media="(min-width: 681px)">
+  <link rel="preload" href="./assets/optical-gate-720.webp" as="image" media="(max-width: 680px)">
+  <link rel="stylesheet" href="./style.css?v=blue">
+  <link rel="stylesheet" href="./atlas.css?v=blue">
+  <link rel="stylesheet" href="./experience.css?v=blue">
+  <link rel="stylesheet" href="./cases.css?v=blue">
+  <link rel="stylesheet" href="./ambient.css?v=3">
+  <link rel="stylesheet" href="./film-shelf.css?v=blue">
+  <link rel="stylesheet" href="./studio.css?v=reactor">
+  <script defer src="./data.js"></script>
+  <script defer src="./atlas.js?v=blue"></script>
+  <script defer src="./case-content.js"></script>
+  <script defer src="./experience.js"></script>
+  <script defer src="./project-player.js"></script>
+  <script defer src="./film-shelf.js"></script>
+  <script defer src="./main.js"></script>
+  <script defer src="./reactor.js"></script>
+  <script defer src="./studio.js?v=reactor"></script>
+</head>
+<body>
+  <div class="site-ambient" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="header" id="header">
+    <div class="frame head-inner">
+      <a href="#home" class="brand" aria-label="朱韬作品集首页">
+        <img src="./assets/mark.svg?v=blue" width="31" height="31" alt="">
+        <span>ZHU TAO<span class="brand-sub">MOTION ARCHIVE</span></span>
+      </a>
+      <button type="button" class="menu icon-button" aria-label="打开导航" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
+      <nav id="primary-nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a><a href="#about">关于我</a><a href="#cases">精选案例</a><a href="#portfolio">作品档案</a><a href="#lab">影像实验室</a><a href="#contact">联系</a>
+      </nav>
+      <div class="head-actions">
+        <button type="button" id="find-works" class="find-works" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k /" aria-label="找作品"><span class="search-glyph" aria-hidden="true"></span><span>找作品</span><kbd>Ctrl K</kbd></button>
+        <a class="head-contact" href="#contact"><i></i> 合作联络</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="home" aria-labelledby="intro-title">
+      <div class="studio-intro" id="studio-intro">
+        <div class="intro-visual" aria-hidden="true">
+          <div class="intro-camera">
+            <picture class="intro-picture">
+              <source media="(max-width: 680px)" srcset="./assets/optical-gate-720.webp">
+              <img src="./assets/optical-gate.webp" width="1672" height="941" alt="" fetchpriority="high">
+            </picture>
+            <video class="intro-video" id="intro-video" data-src="./assets/cyan-portal-4k.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>
+          </div>
+        </div>
+        <canvas class="intro-reactor" id="intro-reactor" aria-hidden="true"></canvas>
+        <div class="frame intro-frame">
+          <div class="intro-copy">
+            <p class="eyebrow"><span></span>朱韬 · AIGC 影像与视觉设计</p>
+            <h1 id="intro-title">影像档案</h1>
+            <p class="intro-description">短片、剧集与商业影像。看成片，也看镜头背后的视觉设定。</p>
+            <div class="intro-actions">
+              <a class="button primary" href="#nebula-atlas">进入作品星图</a>
+              <a class="button outline" href="#portfolio" data-archive-all>浏览作品</a>
+            </div>
+          </div>
+          <div class="intro-navigation">
+            <a class="intro-scroll" href="#nebula-atlas"><span aria-hidden="true"></span>下滑探索</a>
+            <div class="intro-playback" id="intro-playback" hidden>
+              <button type="button" class="intro-pause" id="intro-pause" aria-controls="intro-video">暂停片头</button>
+              <button type="button" class="intro-pause" id="intro-replay" aria-controls="intro-video">重播登场</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="atlas-hero" id="nebula-atlas" aria-labelledby="hero-title">
+        <div class="frame">
+          <div class="atlas-heading">
+            <div>
+              <p class="eyebrow"><span></span>朱韬 · AIGC 影像与视觉设计</p>
+              <h2 id="hero-title">作品星图</h2>
+            </div>
+            <a class="atlas-archive" href="#portfolio" data-archive-all>浏览全部作品</a>
+          </div>
+          <div class="atlas-console">
+            <div class="atlas-toolbar">
+              <p><span class="atlas-signal" aria-hidden="true"></span><span id="atlas-view">星云总览</span></p>
+              <button class="atlas-return" type="button" id="atlas-return" hidden>返回星图</button>
+              <button class="atlas-flight-control" type="button" id="atlas-flight-control" aria-controls="atlas-flight-video" hidden>暂停飞行</button>
+              <p id="atlas-summary"></p>
+            </div>
+            <div class="atlas-display">
+              <nav class="atlas-rail" id="atlas-rail" aria-label="星云列表"></nav>
+              <div class="atlas-map">
+                <div class="atlas-atmosphere">
+                  <div class="atlas-scene">
+                    <div class="atlas-camera" aria-hidden="true"><div class="atlas-clouds"></div></div>
+                    <div class="atlas-flight" aria-hidden="true">
+                      <video id="atlas-flight-video" muted loop playsinline preload="none" poster="./assets/voyage.webp" disablepictureinpicture></video>
+                    </div>
+                    <div class="atlas-diffusion" aria-hidden="true"></div>
+                    <div class="atlas-grid" aria-hidden="true"></div>
+                    <canvas id="atlas-paths" class="atlas-paths" aria-hidden="true"></canvas>
+                    <nav id="atlas-nodes" class="atlas-nodes" aria-label="星图上的星云"></nav>
+                    <p class="atlas-map-hint">选择星云，查看区内作品</p>
+                  </div>
+                </div>
+                <section class="atlas-focus" id="atlas-focus" aria-labelledby="atlas-zone-title" hidden>
+                  <div class="atlas-focus-head">
+                    <div class="atlas-orbit" aria-hidden="true"><span></span></div>
+                    <div class="atlas-focus-copy">
+                      <h2 id="atlas-zone-title" tabindex="-1"></h2>
+                      <p id="atlas-zone-description"></p>
+                    </div>
+                    <div class="atlas-filters" id="atlas-filters" role="group" aria-label="按主题筛选"></div>
+                  </div>
+                  <div class="atlas-library" id="atlas-library">
+                    <p class="atlas-sr" id="atlas-result" role="status"></p>
+                    <div id="atlas-groups"></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="feature-section" id="featured" aria-labelledby="feature-title">
+        <div class="frame">
+          <div class="section-head feature-head"><div><p class="eyebrow"><span></span>MOTION COLLECTION</p><h2 id="feature-title">影像片架</h2></div><a href="#portfolio" class="text-link" data-archive-all>浏览完整档案</a></div>
+          <div class="film-shelf" id="featured-grid">
+            <div id="shelf-filters" class="shelf-filters" role="group" aria-label="按类别筛选视频"></div>
+            <div class="shelf-viewport" id="screening-reel" role="group" aria-label="影像片架"></div>
+            <div class="shelf-caption">
+              <div class="shelf-caption-copy">
+                <p class="shelf-meta" id="screening-meta"></p>
+                <h3 id="screening-title" aria-live="polite"></h3>
+                <p class="shelf-description" id="screening-description"></p>
+              </div>
+              <div class="shelf-actions">
+                <button type="button" class="button primary" id="screening-play"><span class="play-icon" aria-hidden="true"></span>观看作品</button>
+                <a class="button outline" id="screening-case">阅读案例</a>
+              </div>
+            </div>
+            <div class="shelf-controls">
+              <button type="button" class="shelf-step" id="shelf-previous" aria-label="上一部视频"><span aria-hidden="true">‹</span></button>
+              <input type="range" aria-label="片架浏览位置" id="shelf-position" min="1" step="1">
+              <output id="shelf-count" for="shelf-position"></output>
+              <button type="button" class="shelf-step" id="shelf-next" aria-label="下一部视频"><span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="frame about-grid">
+        <div class="about-intro">
+          <p class="eyebrow"><span></span>ABOUT</p><h2 id="about-title">关于我</h2>
+        </div>
+        <figure class="about-portrait">
+          <img src="./assets/zhu-tao-portrait.webp" srcset="./assets/zhu-tao-portrait-480.webp 480w, ./assets/zhu-tao-portrait.webp 960w" sizes="(max-width: 600px) 280px, (max-width: 1040px) 250px, 310px" width="960" height="1440" loading="lazy" decoding="async" alt="朱韬的个人照片">
+        </figure>
+        <div class="about-copy">
+          <p class="lead">我是朱韬，AIGC 视频设计师与视觉创作者。</p>
+          <p>我关注叙事节奏与画面风格的连续性，实践方向包括短剧、动态漫和电商广告。我的工作从剧本拆解和分镜规划开始，延伸到角色、场景、道具设计，以及生成素材的筛选、剪辑和交付。</p>
+          <ul class="skill-list" aria-label="常用工具"><li>即梦</li><li>小云雀</li><li>Lib</li><li>剪映</li></ul>
+        </div>
+        <div class="profile" aria-label="工作与教育经历">
+          <div class="profile-heading"><span class="profile-label">工作与教育</span><span class="profile-label accent">北京 · 中国</span></div>
+          <div class="experience"><span class="timeline-dot"></span><div><h3>北京帧间跳动（北京）文化传媒有限公司</h3><p>视觉传达内容制作 · AIGC 内容创作</p><p>梳理视觉方向，完成短剧人物与场景资产、分镜及电商广告画面。</p></div></div>
+          <div class="experience"><span class="timeline-dot"></span><div><h3>湖北民族大学</h3><p>航空服务艺术与管理 · 本科</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="cases" class="section case-index" aria-labelledby="cases-title">
+      <div class="frame">
+        <div class="section-head"><div><p class="eyebrow"><span></span>CASE STUDIES</p><h2 id="cases-title">精选案例</h2></div><p>对照成片、视觉设定和设计细节，看看一组画面如何成立。</p></div>
+        <div id="case-index-grid" class="case-index-grid"></div>
+      </div>
+    </section>
+    <section id="portfolio" class="section archive" aria-labelledby="archive-title">
+      <div class="frame">
+        <div class="section-head"><div><p class="eyebrow"><span></span>PROJECT ARCHIVE</p><h2 id="archive-title" tabindex="-1">作品档案</h2></div><p>浏览正片片段、人物与场景设定、广告产品细节，以及品牌与 IP 的视觉延展。</p></div>
+        <div class="archive-tools"><div class="filters" id="filters" role="group" aria-label="按类型筛选"></div><label class="search"><span aria-hidden="true"></span><input id="search" type="search" placeholder="片名、题材或品牌" autocomplete="off" aria-label="搜索作品档案"></label></div>
+        <div class="archive-media-bar">
+          <div id="archive-media" class="archive-media-filters" role="group" aria-label="按作品形式筛选">
+            <button type="button" data-format="all" aria-pressed="true">全部形式 <span></span></button>
+            <button type="button" data-format="video" aria-pressed="false">视频 <span></span></button>
+            <button type="button" data-format="visual" aria-pressed="false">纯图文 <span></span></button>
+          </div>
+          <p class="results" id="results" aria-live="polite"></p>
+        </div>
+        <div class="projects" id="project-grid"></div>
+        <div class="load-row"><button type="button" class="button outline" id="load-more">显示更多作品</button></div>
+      </div>
+    </section>
+    <section id="lab" class="section lab" aria-labelledby="lab-title">
+      <div class="frame">
+        <div class="section-head"><div><p class="eyebrow"><span></span>MOTION LAB</p><h2 id="lab-title">影像实验室</h2></div><p>把成片与人物、场景和道具设定放在一起看。</p></div>
+        <div class="lab-projects" id="lab-projects" role="group" aria-label="选择拆解案例"></div>
+        <div class="lab-panel">
+          <figure><img id="lab-image" src="./assets/protocol-cover.webp" alt="" loading="lazy"><figcaption id="lab-caption"></figcaption></figure>
+          <div class="lab-copy"><h3 id="lab-project-title">11号协议</h3><p id="lab-project-copy"></p><div class="lab-tabs" id="lab-tabs" role="group" aria-label="视觉设定分类"></div><button type="button" class="button primary" id="lab-project-action" data-project="protocol">查看完整案例</button></div>
+        </div>
+        <div class="process" aria-label="创作流程">
+          <article><h3>剧本拆解</h3><p>确认叙事目标，标记人物、场景和镜头需求。</p></article><article><h3>视觉策划</h3><p>整理参考与分镜，设定色彩、构图和画面基调。</p></article><article><h3>资产生成</h3><p>制作人物、场景与道具，检查跨镜头一致性。</p></article><article><h3>剪辑交付</h3><p>筛选镜头、调整节奏，整理输出与修改版本。</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="frame contact-grid">
+        <div class="contact-copy"><p class="eyebrow"><span></span>CONTACT</p><h2 id="contact-title">聊聊你的项目。</h2><p>欢迎交流 AIGC 视频设计、短剧与动态漫、视觉资产开发和商业广告项目。</p><div class="contact-links"><a href="mailto:19092334939@163.com">19092334939@163.com</a><button class="text-link" type="button" id="copy-email">复制邮箱</button></div><p class="copy-status" id="copy-status" aria-live="polite"></p></div>
+        <form id="contact-form" class="contact-form"><label>称呼<input name="name" autocomplete="name" placeholder="你的名字" required maxlength="80"></label><label>项目方向<select name="type" required><option value="">请选择</option><option>短剧 / 动态漫</option><option>商业广告</option><option>品牌 / IP 视觉</option><option>其他合作</option></select></label><label>项目简介<textarea name="details" rows="4" required maxlength="1200" placeholder="写下想做的内容、预期时间或其他需求"></textarea></label><div class="brief-actions"><button type="submit" class="button primary">在邮箱中撰写</button><button type="button" class="button outline" id="copy-brief">复制合作简报</button></div><p class="brief-status" id="brief-status" role="status"></p></form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame footer-inner">
+      <a class="brand" href="#home"><img src="./assets/mark.svg?v=blue" width="25" height="25" alt=""> ZHU TAO</a>
+      <div class="footer-credits">
+        <span>© 2026 朱韬</span>
+        <a href="https://pixabay.com/videos/portal-vortex-circle-neon-glowing-357554/" target="_blank" rel="noopener noreferrer">片头素材 · WhiteHatDesigner / Pixabay</a>
+      </div>
+      <a class="text-link" href="#home">返回顶部</a>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="project-title" class="project-dialog">
+    <div class="dialog-inner"><button type="button" id="project-close" class="icon-button close" aria-label="关闭作品详情">×</button><div id="project-detail"></div></div>
+  </dialog>
+  <dialog id="discovery-dialog" class="discovery-dialog" aria-labelledby="discovery-title">
+    <div class="discovery-head">
+      <h2 id="discovery-title">找作品</h2>
+      <button type="button" id="discovery-close" class="icon-button" aria-label="关闭找作品">×</button>
+    </div>
+    <label class="discovery-search"><span class="search-glyph" aria-hidden="true"></span><input id="discovery-query" type="search" placeholder="试试「太空科幻」或「护肤面膜」" autocomplete="off" maxlength="90" aria-label="搜索全部作品"></label>
+    <div class="discovery-bar"><div class="discovery-tabs" role="group" aria-label="作品浏览方式">
+      <button type="button" data-view="search" aria-pressed="true">搜索</button>
+      <button type="button" data-view="saved" aria-pressed="false">收藏 <span id="saved-count"></span></button>
+      <button type="button" data-view="continue" aria-pressed="false">继续观看 <span id="continue-count"></span></button>
+    </div><p id="discovery-status" role="status"></p></div>
+    <div class="discovery-results" id="discovery-results"></div>
+  </dialog>
+</body>
+</html>
