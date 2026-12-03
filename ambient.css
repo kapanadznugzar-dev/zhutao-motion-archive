@@ -1,0 +1,155 @@
+body { isolation: isolate; }
+
+.site-ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background: linear-gradient(145deg, #11181f, #0a0f15 56%, #121d22);
+}
+
+.site-ambient::before,
+.site-ambient::after {
+  content: '';
+  position: absolute;
+  inset: -16% -20%;
+  filter: blur(clamp(14px, 2vw, 30px));
+}
+
+.site-ambient::before {
+  background:
+    radial-gradient(ellipse 43% 14% at 33% 43%, #72c9ff93, #2f65ac86 52%, transparent 100%),
+    radial-gradient(ellipse 50% 23% at 36% 37%, #518fd590, transparent 100%),
+    radial-gradient(ellipse 38% 17% at 77% 59%, #58b0ce99, #37778f78 55%, transparent 100%);
+  transform: translate(-4%, -5%) rotate(-18deg) scale(1.08);
+  animation: ambient-current 24s linear infinite;
+}
+
+.site-ambient::after {
+  background:
+    radial-gradient(ellipse 47% 13% at 65% 58%, #6cbdcd7a, #468ca66b 57%, transparent 100%),
+    radial-gradient(ellipse 54% 22% at 47% 73%, #40849e9c, transparent 100%),
+    radial-gradient(ellipse 28% 15% at 23% 43%, #38a4ad7a, transparent 100%);
+  transform: translate(4%, 3%) rotate(-24deg) scale(1.08);
+  animation: ambient-undercurrent 33s linear infinite;
+}
+
+@keyframes ambient-current {
+  0%, 100% { transform: translate(-4%, -5%) rotate(-18deg) scale(1.08); }
+  25% { transform: translate(5%, -2%) rotate(-9deg) scale(1.14); }
+  50% { transform: translate(7%, 5%) rotate(-18deg) scale(1.19); }
+  75% { transform: translate(-5%, 3%) rotate(-25deg) scale(1.12); }
+}
+
+@keyframes ambient-undercurrent {
+  0%, 100% { transform: translate(4%, 3%) rotate(-24deg) scale(1.08); }
+  25% { transform: translate(-5%, -3%) rotate(-29deg) scale(1.15); }
+  50% { transform: translate(-6%, -6%) rotate(-17deg) scale(1.12); }
+  75% { transform: translate(2%, 2%) rotate(-12deg) scale(1.2); }
+}
+
+.atlas-hero {
+  background: linear-gradient(180deg, #0a10162b, #08101430);
+}
+
+.feature-section, .section.about, .section.archive, .section.lab,
+.section.contact, .section.case-index, .case-hero, .case-visuals, .case-related {
+  background: linear-gradient(180deg, #0911153b, #0911156b);
+}
+
+.atlas-console {
+  background: #0e161ae8;
+  border-color: #7ba1af75;
+}
+
+.atlas-toolbar {
+  background: linear-gradient(100deg, #26323fd9, #15242a 55%, #1d2e34d9);
+}
+
+.atlas-console[data-zoomed] .atlas-clouds {
+  filter: blur(3px) brightness(.83) saturate(1.12);
+}
+
+.atlas-diffusion {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 0 42%, #000b 60%, transparent 83%);
+}
+
+.atlas-console[data-zoomed] .atlas-diffusion {
+  mask-image: linear-gradient(#000 0 64%, #000c 82%, transparent);
+}
+
+.atlas-diffusion::before,
+.atlas-diffusion::after {
+  content: '';
+  position: absolute;
+}
+
+.atlas-diffusion::before {
+  inset: 0;
+  background: radial-gradient(ellipse at 56% 54%, transparent 15%, #0b181d37 100%);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .atlas-diffusion::before {
+    backdrop-filter: blur(clamp(7px, 1.15vw, 16px));
+    mask-image: radial-gradient(ellipse at 55% 48%, #0001 12%, #0007 38%, #000 78%);
+  }
+}
+
+.atlas-diffusion::after {
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 39% 29% at 17% 29%, #6ccefc63, #59a0f253 42%, transparent 100%),
+    radial-gradient(ellipse 39% 23% at 79% 50%, #7ec8da7a, #468fa849 50%, transparent 100%),
+    radial-gradient(ellipse 39% 17% at 50% 66%, #58afd575, transparent 100%);
+  filter: blur(clamp(12px, 2vw, 25px));
+  mix-blend-mode: screen;
+  transform: translate(-3%, -2%) rotate(-10deg);
+  animation: atlas-light-current 27s ease-in-out infinite alternate paused;
+}
+
+.atlas-console[data-zoomed] .atlas-diffusion::after {
+  background:
+    radial-gradient(ellipse 48% 23% at 71% 43%, color-mix(in srgb, var(--active-nebula) 48%, transparent), transparent 100%),
+    radial-gradient(ellipse 43% 17% at 35% 68%, #69b6d86b, transparent 100%);
+}
+
+.atlas-map.is-visible .atlas-diffusion::after { animation-play-state: running; }
+
+@keyframes atlas-light-current {
+  from { transform: translate(-3%, -2%) rotate(-10deg); }
+  to { transform: translate(4%, 3%) rotate(-4deg); }
+}
+
+@media (max-width: 640px) {
+  .site-ambient::before {
+    background:
+      radial-gradient(ellipse 62% 19% at 40% 27%, #598deeb3, #30609785 56%, transparent 100%),
+      radial-gradient(ellipse 54% 19% at 65% 68%, #5aacc575, transparent 100%);
+    transform: translate(-9%, -8%) rotate(-16deg);
+    animation-name: ambient-mobile-current;
+  }
+
+  .site-ambient::after {
+    background:
+      radial-gradient(ellipse 60% 18% at 83% 36%, #65b6d198, #46839c59 58%, transparent 100%),
+      radial-gradient(ellipse 62% 18% at 22% 56%, #40a7bb7a, transparent 100%),
+      radial-gradient(ellipse 62% 16% at 66% 77%, #4f94a477, transparent 100%);
+  }
+}
+
+@keyframes ambient-mobile-current {
+  0%, 100% { transform: translate(-9%, -8%) rotate(-16deg); }
+  25% { transform: translate(6%, -2%) rotate(-7deg) scale(1.12); }
+  50% { transform: translate(13%, 7%) rotate(-14deg) scale(1.16); }
+  75% { transform: translate(-3%, 3%) rotate(-22deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-ambient::before, .site-ambient::after, .atlas-diffusion::after { animation: none; }
+}
