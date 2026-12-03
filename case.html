@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07121a">
+  <meta name="description" content="朱韬影像档案中的项目案例、影片和视觉设定。">
+  <title>项目案例 · 朱韬影像档案</title>
+  <link rel="icon" href="./assets/mark.svg?v=blue" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=blue">
+  <link rel="stylesheet" href="./experience.css?v=blue">
+  <link rel="stylesheet" href="./cases.css?v=blue">
+  <link rel="stylesheet" href="./ambient.css?v=3">
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./atlas.js?v=blue"></script>
+  <script defer src="./case-content.js?v=blue"></script>
+  <script defer src="./experience.js"></script>
+  <script defer src="./project-player.js"></script>
+  <script defer src="./case.js"></script>
+  <script defer src="./studio.js"></script>
+</head>
+<body class="case-page">
+  <div class="site-ambient" aria-hidden="true"></div>
+  <a class="skip-link" href="#case-main">跳到案例</a>
+  <header class="header">
+    <div class="frame head-inner case-head">
+      <a href="./#home" class="brand" aria-label="朱韬作品集首页"><img src="./assets/mark.svg?v=blue" width="31" height="31" alt=""><span>ZHU TAO<span class="brand-sub">MOTION ARCHIVE</span></span></a>
+      <nav aria-label="案例页导航"><a href="./#nebula-atlas">星图</a><a href="./#cases">精选案例</a><a href="./#portfolio">作品档案</a></nav>
+      <a href="./#contact" class="head-contact">合作联络</a>
+    </div>
+  </header>
+  <main id="case-main">
+    <section class="case-hero">
+      <div class="frame">
+        <a id="case-return" class="case-back" href="./#portfolio">返回作品列表</a>
+        <header class="case-hero-copy">
+          <div>
+            <p class="eyebrow"><span></span><span id="case-type" class="case-type-text">项目案例</span></p>
+            <h1 id="case-title">项目案例</h1>
+          </div>
+          <div class="case-hero-aside">
+            <p id="case-tagline"></p>
+            <div class="case-hero-actions">
+              <button type="button" id="case-save" class="detail-action" hidden>收藏项目</button>
+              <button type="button" id="case-share" class="detail-action" hidden>复制案例链接</button>
+            </div>
+            <p id="case-action-status" class="case-action-status" role="status"></p>
+          </div>
+        </header>
+        <div id="case-stage" class="case-stage" hidden>
+          <img id="case-poster" alt="" fetchpriority="high">
+          <button type="button" id="case-play" class="case-stage-play" hidden><span class="play-icon" aria-hidden="true"></span><span id="case-play-label">播放视频</span></button>
+          <a id="case-visual-jump" class="case-stage-play" href="#visuals" hidden>浏览图集</a>
+          <div id="case-player" class="case-player" hidden></div>
+        </div>
+        <p id="case-unavailable" class="case-unavailable" hidden>这个链接没有对应的案例。可返回作品档案继续浏览。</p>
+      </div>
+    </section>
+    <nav class="case-chapters" id="case-chapters" aria-label="案例章节" hidden><div class="frame" id="case-chapter-links"></div></nav>
+    <div id="case-content-body" hidden>
+      <section id="overview" class="frame case-section case-overview" aria-labelledby="case-overview-heading">
+        <div><p class="eyebrow"><span></span>PROJECT OVERVIEW</p><h2 id="case-overview-heading">项目概览</h2></div>
+        <div class="case-overview-copy"><p id="case-description"></p><p id="case-context"></p><dl id="case-meta" class="case-meta"></dl></div>
+      </section>
+      <section id="visuals" class="case-section case-visuals" aria-labelledby="case-assets-heading" hidden>
+        <div class="frame">
+          <div class="section-head"><div><p class="eyebrow"><span></span>VISUAL ASSETS</p><h2 id="case-assets-heading">视觉资产</h2></div><p id="case-assets-note"></p></div>
+          <div id="case-asset-filters" class="case-asset-filters" role="group" aria-label="切换视觉资产组"></div>
+          <div id="case-asset-groups"></div>
+        </div>
+      </section>
+      <section id="channels" class="frame case-section case-channels" aria-labelledby="case-channels-heading" hidden>
+        <h2 id="case-channels-heading">观看与来源</h2>
+        <ul id="case-channel-links"></ul>
+      </section>
+      <section id="related" class="case-section case-related" aria-labelledby="case-related-heading">
+        <div class="frame">
+          <div class="section-head"><div><p class="eyebrow"><span></span>RELATED PROJECTS</p><h2 id="case-related-heading">接着看</h2></div><a href="./#portfolio" class="text-link" id="case-browse-all">返回作品档案</a></div>
+          <div id="case-related-grid" class="case-related-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="frame footer-inner"><a class="brand" href="./#home"><img src="./assets/mark.svg?v=blue" width="25" height="25" alt=""> ZHU TAO</a><span>© 2026 朱韬</span><a class="text-link" href="#case-main">返回顶部</a></div></footer>
+  <dialog id="case-lightbox" class="case-lightbox" aria-labelledby="case-lightbox-caption">
+    <div class="case-lightbox-content">
+      <div class="case-lightbox-top"><p id="case-lightbox-caption"></p><button type="button" class="icon-button" id="case-lightbox-close" aria-label="关闭大图">×</button></div>
+      <img id="case-lightbox-image" alt="">
+      <div class="case-lightbox-nav"><button type="button" id="case-lightbox-prev" class="detail-action">上一张</button><p id="case-lightbox-count" role="status"></p><button type="button" id="case-lightbox-next" class="detail-action">下一张</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
